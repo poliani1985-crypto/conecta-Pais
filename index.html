@@ -693,12 +693,11 @@ onclick="mostrar('retaFinal')">
         <strong>Como funciona:</strong> a equipe revisa os conteúdos; depois da aprovação, eles são publicados na página principal do ConectaPais para todas as famílias.
       </div>
       <div class="card" style="margin:20px 0;background:linear-gradient(135deg,#f1f9ff,#fff0f7);border-left:5px solid #7b61ff">
-<span class="tag">TEMA DA PRÓXIMA SEMANA · ABRE EM 07/12</span>
+<span class="tag">PRÉVIA DISPONÍVEL PARA REVISÃO</span>
 <h3>Valorização dos profissionais da Educação Infantil</h3>
 <p>Uma proposta para mostrar às famílias que, por trás de cada cuidado, brincadeira, organização da rotina e experiência, existe estudo, planejamento, trabalho coletivo e intencionalidade pedagógica.</p>
 <div style="margin-top:16px;padding:18px;border-radius:18px;background:#fff8df;border:1px solid #f2dfa0;text-align:center">
-<p id="valorizacaoAguarde">A prévia abre na segunda-feira, 7 de dezembro.</p>
-<a id="valorizacaoAbrir" class="btn hidden" href="previa-valorizacao-profissionais.html?voltar=previa">Abrir a prévia</a>
+<a id="valorizacaoAbrir" class="btn" href="previa-valorizacao-profissionais.html?voltar=previa">Abrir a prévia</a>
 </div>
 </div>
 
@@ -1667,19 +1666,5 @@ fetch("https://formspree.io/f/mrevykge", {
 
 <script>window.addEventListener('DOMContentLoaded',function(){if(new URLSearchParams(location.search).get('voltar')==='previa'&&sessionStorage.getItem('conectapaisPreviaAutorizada')==='1'){document.getElementById('formularioCodigoPrevia').classList.add('hidden');document.getElementById('areaConteudosPrevia').classList.remove('hidden');mostrar('previaPedagogica');if(history.replaceState)history.replaceState(null,'',location.pathname);}});</script>
 <script>(function(){var abrirPergunta=new URLSearchParams(location.search).get('perguntar')==='1';document.addEventListener('DOMContentLoaded',function(){if(abrirPergunta){requestAnimationFrame(function(){requestAnimationFrame(function(){var form=document.getElementById('formDuvidas');if(form)form.scrollIntoView({behavior:'auto',block:'center'});});});}});})();</script>
-<script>
-(function () {
-  const link = document.getElementById('valorizacaoAbrir');
-  const aviso = document.getElementById('valorizacaoAguarde');
-  const abertura = Date.parse('2026-12-07T00:00:00-03:00');
-  function atualizarPrevia() {
-    const espera = abertura - Date.now();
-    link.classList.toggle('hidden', espera > 0);
-    aviso.classList.toggle('hidden', espera <= 0);
-    if (espera > 0) setTimeout(atualizarPrevia, Math.min(espera, 60000));
-  }
-  atualizarPrevia();
-})();
-</script>
 </body>
 </html>
