@@ -696,9 +696,27 @@ onclick="mostrar('retaFinal')">
 <span class="tag">PRÉVIA DISPONÍVEL PARA REVISÃO</span>
 <h3>Valorização dos profissionais da Educação Infantil</h3>
 <p>Uma proposta para mostrar às famílias que, por trás de cada cuidado, brincadeira, organização da rotina e experiência, existe estudo, planejamento, trabalho coletivo e intencionalidade pedagógica.</p>
-<div style="margin-top:16px;padding:18px;border-radius:18px;background:#fff8df;border:1px solid #f2dfa0;text-align:center">
-<a id="valorizacaoAbrir" class="btn" href="previa-valorizacao-profissionais.html?voltar=previa">Abrir a prévia</a>
-</div>
+<script>
+function ajustarPreviaValorizacao(quadro) {
+  const conteudo = quadro.contentDocument;
+  if (!conteudo?.body || !conteudo.getElementById('inicio')) return;
+  const estilo = conteudo.createElement('style');
+  estilo.textContent = 'html,body{height:auto;min-height:0;overflow:visible;background:transparent;scrollbar-gutter:auto} #inicio header,#inicio > main > p.closing:last-child{display:none} #inicio main{padding-top:6px}';
+  conteudo.head.append(estilo);
+  const ajustar = () => {
+    const altura = Math.ceil(conteudo.body.getBoundingClientRect().height);
+    if (altura > 0) quadro.style.height = altura + 'px';
+  };
+  const observador = new ResizeObserver(ajustar);
+  observador.observe(conteudo.body);
+  quadro.contentWindow.addEventListener('pagehide', () => observador.disconnect(), {once:true});
+  ajustar();
+}
+</script>
+<iframe id="previaValorizacao" title="Valorização dos profissionais da Educação Infantil: três cards"
+  src="previa-valorizacao-profissionais.html?voltar=previa" loading="lazy"
+  style="display:block;width:100%;height:720px;border:0;margin-top:12px"
+  onload="ajustarPreviaValorizacao(this)"></iframe>
 </div>
 
     </div>
