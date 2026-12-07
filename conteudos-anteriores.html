@@ -85,12 +85,19 @@
 <p>Conviver com respeito também se aprende.</p>
 <div class="abrir">🔒 Disponível em 30/11</div>
 </div>
-<div id="semana9Biblioteca" class="card bloqueado">
+<a id="semana9Biblioteca" class="card ativo semana9" href="previa-parceria-familia-cmei.html?biblioteca=1">
 <div class="icone">🌟</div>
 <div class="rotulo">9ª Semana</div>
 <h2>Família e CMEI: uma parceria construída no diálogo</h2>
 <p>Escuta, confiança e participação no cotidiano da Educação Infantil.</p>
-<div class="abrir">🔒 Disponível em 07/12</div>
+<div class="abrir">📚 Rever conteúdo →</div>
+</a>
+<div id="semana10Biblioteca" class="card bloqueado">
+<div class="icone">🌷</div>
+<div class="rotulo">10ª Semana</div>
+<h2>Valorização dos profissionais da Educação Infantil</h2>
+<p>Conheça o trabalho da equipe e a história do CMEI João Paulo II.</p>
+<div class="abrir">🔒 Disponível em 14/12</div>
 </div>
 </div>
 <div class="acoes">
@@ -101,6 +108,6 @@
 <br>Família e escola juntas, acompanhando cada descoberta.</div>
 </div>
 </main>
-<script>function liberarCard(id,data,url,classe){const card=document.getElementById(id);if(card&&Date.now()>=Date.parse(data)&&card.tagName!=="A"){const link=document.createElement("a");link.id=id;link.className="card ativo "+classe;link.href=url;link.innerHTML=card.innerHTML;link.querySelector(".abrir").textContent="📚 Rever conteúdo →";card.replaceWith(link);}}function atualizarBiblioteca(){liberarCard("semana6Biblioteca","2026-11-16T00:00:00-03:00","previa-adaptacao.html?biblioteca=1","semana6");liberarCard("semana7Biblioteca","2026-11-23T00:00:00-03:00","semana7-conflitos.html?biblioteca=1","semana7");liberarCard("semana8Biblioteca","2026-11-30T00:00:00-03:00","previa-diferencas.html?biblioteca=1","semana8");liberarCard("semana9Biblioteca","2026-12-07T00:00:00-03:00","previa-parceria-familia-cmei.html?biblioteca=1","semana9");}atualizarBiblioteca();setInterval(atualizarBiblioteca,60000);</script>
+<script>function liberarCard(id,data,url,classe){const card=document.getElementById(id);if(card&&Date.now()>=Date.parse(data)&&card.tagName!=="A"){const link=document.createElement("a");link.id=id;link.className="card ativo "+classe;link.href=url;link.innerHTML=card.innerHTML;link.querySelector(".abrir").textContent="📚 Rever conteúdo →";card.replaceWith(link);}}function atualizarBiblioteca(){liberarCard("semana6Biblioteca","2026-11-16T00:00:00-03:00","previa-adaptacao.html?biblioteca=1","semana6");liberarCard("semana7Biblioteca","2026-11-23T00:00:00-03:00","semana7-conflitos.html?biblioteca=1","semana7");liberarCard("semana8Biblioteca","2026-11-30T00:00:00-03:00","previa-diferencas.html?biblioteca=1","semana8");liberarCard("semana10Biblioteca","2026-12-14T00:00:00-03:00","previa-valorizacao-profissionais.html?biblioteca=1","semana9");}atualizarBiblioteca();setInterval(atualizarBiblioteca,60000);</script>
 </body>
 </html>

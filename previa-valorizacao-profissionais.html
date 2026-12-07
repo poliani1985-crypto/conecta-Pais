@@ -557,7 +557,23 @@ function renderRoute(focusHeading) {
   if (focusHeading) document.getElementById(route + "-titulo").focus();
 }
 window.addEventListener("hashchange", () => renderRoute(true));
-renderRoute(Boolean(location.hash));
+const origem = new URLSearchParams(location.search);
+const retornoBiblioteca = origem.get("biblioteca") === "1";
+if (retornoBiblioteca && Date.now() < Date.parse("2026-12-14T00:00:00-03:00")) {
+  location.replace("conteudos-anteriores.html");
+} else {
+  const inicio = document.querySelector("#inicio .back-bottom");
+  if (retornoBiblioteca) {
+    inicio.href = "conteudos-anteriores.html";
+    inicio.textContent = "← Voltar à Biblioteca";
+  } else if (origem.get("voltar") !== "previa") {
+    for (const link of document.querySelectorAll(".back-bottom")) {
+      link.href = "index.html?voltar=conteudos#conteudosCards";
+      link.textContent = "← Voltar à página principal";
+    }
+  }
+  renderRoute(Boolean(location.hash));
+}
 </script>
 </body>
 </html>
