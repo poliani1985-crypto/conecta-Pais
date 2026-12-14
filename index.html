@@ -146,7 +146,7 @@ O ConectaPais é um produto educacional pensado para aproximar famílias e equip
         Sua participação é muito especial e faz toda a diferença! 💛</p>
 <p>
 
-Pesquisadora: Poliani Cristina Fratoni de Oliveira  |  Orientador: Professor Doutor David da Silva Pereira</p>
+Pesquisadora: Poliani Cristina Fratoni de Oliveira  |  Orientador: Professor Doutor David Pereira da Silva</p>
 </div>
     </div>
     <div class="card">
@@ -154,12 +154,12 @@ Pesquisadora: Poliani Cristina Fratoni de Oliveira  |  Orientador: Professor Dou
         <button class="chooseBtn familia" onclick="abrirAcesso('familia')">
 <div class="iconBox">👨‍👩‍👧</div>
 <h3>Pais, mães ou responsáveis</h3>
-<p>Clique aqui para criar um código de acesso das famílias e iniciar sua participação.</p>
+<p>Clique aqui e escolha “Já participei” para entrar com seu código.</p>
 </button>
         <button class="chooseBtn equipe" onclick="abrirAcesso('equipe')">
 <div class="iconBox">🏫</div>
 <h3>Equipe pedagógica</h3>
-<p>Clique aqui para criar um código de acesso da equipe e colaborar com a pesquisa.</p>
+<p>Clique aqui e escolha “Já participei” para entrar com seu código.</p>
 </button>
       </div>
     </div>
@@ -326,7 +326,7 @@ async function entrarSistema(){
       avisarInscricoesEncerradas();
       return;
     }
-    abrirPrincipal();
+sessionStorage.setItem('cpGrupoFinal',grupoSelecionado);abrirPrincipal();
   }catch(e){
     console.error(e);
     alert("Não foi possível verificar seu acesso neste momento. Verifique sua conexão e tente novamente.");
@@ -453,7 +453,7 @@ Quero receber informações gerais sobre os resultados da pesquisa.
   
   <div style="margin-top:30px; text-align:center;">
   <p>
-<strong>Professor Doutor. David da Silva Pereira</strong>
+<strong>Professor Doutor. David Pereira da Silva</strong>
 <br>
   </p>Pesquisador responsável / Orientador</p>
   <p>
@@ -503,41 +503,47 @@ Quero receber informações gerais sobre os resultados da pesquisa.
   <a href="duvidas-respondidas.html" class="oldItem" style="display:block;text-decoration:none">💬 Dúvidas das famílias</a>
 </div>
     <section>
-<div class="banner" style="text-align:center">
-<div style="font-size:13px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:8px">🌷 Esta semana no ConectaPais</div>
-<h2 style="font-size:30px;margin:4px 0 8px">Valorização dos profissionais da Educação Infantil</h2>
-<p style="font-size:18px;font-weight:800;margin:7px 0">Quem faz o CMEI acontecer</p>
-<p style="max-width:760px;margin:8px auto 12px;line-height:1.5">Por trás de cada cuidado, brincadeira e experiência no CMEI há estudo, planejamento e trabalho em equipe.</p>
-</div>
-<div class="contentGrid" id="conteudosCards">
-<article class="contentCard">
-<div class="stripe"></div>
-<div class="contentInner">
-<img src="semana10-rotina.webp" alt="Ilustração de profissionais da Educação Infantil em diferentes espaços do CMEI" style="display:block;width:100%;height:170px;object-fit:cover;border-radius:20px;margin-bottom:14px">
-<h3>Todo trabalho faz diferença</h3>
-<p>Veja como sala, gestão, cozinha e limpeza se conectam na rotina das crianças.</p>
-<a class="button blue" href="previa-valorizacao-profissionais.html?voltar=conteudos#rotina">Abrir conteúdo</a>
-</div>
-</article>
-<article class="contentCard">
-<div class="stripe"></div>
-<div class="contentInner">
-<img src="semana10-historia.webp" alt="Ilustração da fachada do CMEI João Paulo II, com muro pintado e portão colorido" style="display:block;width:100%;height:170px;object-fit:cover;border-radius:20px;margin-bottom:14px">
-<h3>Nosso CMEI tem história</h3>
-<p>Você sabia que as primeiras salas do João Paulo II eram chamadas de casulos?</p>
-<a class="button blue" href="previa-valorizacao-profissionais.html?voltar=conteudos#historia">Abrir conteúdo</a>
-</div>
-</article>
-<article class="contentCard">
-<div class="stripe"></div>
-<div class="contentInner">
-<img src="semana10-equipe.webp" alt="Ilustração da foto de grupo da equipe do CMEI João Paulo II" style="display:block;width:100%;height:170px;object-fit:cover;border-radius:20px;margin-bottom:14px">
-<h3>Conheça nossa equipe</h3>
-<p>Abra os perfis para conhecer um pouquinho de quem faz parte do nosso CMEI.</p>
-<a class="button blue" href="previa-valorizacao-profissionais.html?voltar=conteudos#equipe">Abrir conteúdo</a>
-</div>
-</article>
-</div>
+<div class="banner" id="conteudosCards" style="text-align:center">
+<strong>🌻 ÚLTIMA ETAPA • CONECTAPAIS</strong>
+<h2>Questionário final</h2>
+<p>Chegamos à última etapa da pesquisa! Como foi acompanhar o ConectaPais ao longo dessas dez semanas?</p>
+<p>São 13 perguntas sobre sua experiência. Em seguida, uma breve enquete para você escolher como gostaria de conhecer os resultados da pesquisa.</p>
+<button class="green" onclick="abrirQuestionarioFinal()">Responder ao questionário final</button>
+<p>Sua participação é voluntária. Agradeço pelo tempo que você dedicou ao nosso projeto! 💜</p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
       <div id="conteudoAberto" class="card hidden">
 </div>
       <div class="card" style="background:#ffffff">
@@ -572,19 +578,6 @@ Quero receber informações gerais sobre os resultados da pesquisa.
         <a href="duvidas-respondidas.html" class="button blue">💗 Ver dúvidas respondidas</a>
       </div>
 
-      <div style="
-background:#fff3cd;
-padding:14px;
-border-radius:16px;
-margin-bottom:18px;
-color:#856404;
-font-weight:500;
-text-align:center;
-">
-
-⚠️ Esta etapa está disponível apenas para testes e avaliação do produto durante o período de desenvolvimento.
-
-</div>
       <div class="actions"
 style="
 justify-content:space-between;
@@ -609,13 +602,13 @@ background:linear-gradient(135deg,#36a9e1,#4c8bf5)!important;color:white!importa
 </button>
 
 <a href="encerrando-hoje.html" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;border-radius:16px;background:linear-gradient(135deg,#ff7eb3,#e64980);color:white;font-weight:900;box-shadow:0 8px 18px #e6498030">💗 Encerrando por hoje</a>
-<button
-class="blue"
-onclick="mostrar('retaFinal')">
 
-🔒 Etapa final — desativada
 
-</button>
+
+
+
+
+
 
 </div>
     </section>
@@ -637,12 +630,12 @@ onclick="mostrar('retaFinal')">
       </form>
     </div>
     <div id="areaConteudosPrevia" class="card hidden" role="region" aria-labelledby="tituloConteudosPrevia" style="margin:20px auto;background:#fff">
-      <h2 id="tituloConteudosPrevia">Prévias para revisão</h2>
-      <p>A equipe pode acompanhar aqui as próximas propostas e, quando uma nova prévia estiver pronta, revisar o conteúdo antes da publicação para as famílias.</p>
-      <div class="card" style="background:#fff8eb;border-left:5px solid #ffb95f;margin-top:16px">
-        <strong>Como funciona:</strong> a equipe revisa os conteúdos; depois da aprovação, eles são publicados na página principal do ConectaPais para todas as famílias.
-      </div>
-      <p>O próximo passo do ConectaPais será o questionário final e a enquete, na segunda-feira, 14 de dezembro.</p>
+<h2 id="tituloConteudosPrevia">Última etapa</h2><p>O questionário final e a enquete estão na página principal. Os dez temas estão na Nossa Biblioteca.</p>
+
+
+
+
+
 
     </div>
     <div class="actions" style="justify-content:center">
@@ -674,20 +667,12 @@ onclick="mostrar('retaFinal')">
 </section>
 <section id="enquete" class="screen hidden">
 <div class="banner" style="background:linear-gradient(90deg,#f857a6,#ffb347); text-align:center;">
-      <h2>📅 ENQUETE FINAL</h2>
+<h2>💜 Enquete final</h2>
       <p>PARTICIPANTES DA PESQUISA<br>
       ConectaPais: Laços Educativos entre Família e Escola</p>
     </div>
 
-    <h3>Apresentação</h3>
-
-    <p>Chegamos à etapa final da pesquisa. Agradecemos sinceramente sua participação ao longo desse processo.</p>
-
-    <p>Gostaríamos de saber se você tem interesse em participar de um último encontro presencial, que será um momento de diálogo, escuta e compartilhamento de informações sobre a experiência vivenciada no ConectaPais.</p>
-
-    <p>Nesse encontro poderão ser apresentados resultados gerais da pesquisa, reflexões construídas ao longo do percurso e espaço para sugestões, dúvidas e feedback final dos participantes.</p>
-
-    <p>Sua resposta é voluntária.</p>
+    <div class="card"><h3>Queremos ouvir você!</h3><p>Chegamos à etapa final da nossa pesquisa! Devido à alteração no calendário escolar, o encontro presencial inicialmente previsto para o dia 18 de dezembro não poderá ser realizado.</p><p>Queremos que você tenha a oportunidade de conhecer os resultados da pesquisa e compartilhar suas considerações sobre a experiência com o ConectaPais.</p><p>Sua participação é voluntária.</p>
 
     <label>Código do participante</label>
 
@@ -700,7 +685,7 @@ required
 
     <hr>
 
-    <h3>1. Você tem interesse em participar de um encontro presencial final sobre o ConectaPais em 18/12/2026?</h3>
+<h3>1. Você tem interesse em conhecer os resultados da pesquisa do ConectaPais?</h3>
 
     <label class="option">
 <input type="radio" name="enquete1"> Sim, tenho interesse</label>
@@ -713,20 +698,24 @@ required
 
     <hr>
 
-    <h3>2. O que mais motivaria sua participação nesse encontro?</h3>
+<h3>2. De que forma você gostaria de conhecer os resultados da pesquisa?</h3><label class="option"><input type="radio" name="enquete2"> Por meio de um vídeo explicativo</label>
+<label class="option"><input type="radio" name="enquete2"> Por meio de um informativo digital ilustrado</label>
+<label class="option"><input type="radio" name="enquete2"> Por meio de uma publicação no próprio ConectaPais</label>
+<label class="option"><input type="radio" name="enquete2"> Não tenho preferência</label>
+<label class="option"><input type="radio" name="enquete2"> Prefiro não responder</label>
 
-    <label class="option">
-<input type="radio" name="enquete2"> Conhecer os resultados da pesquisa</label>
-    <label class="option">
-<input type="radio" name="enquete2"> Tirar dúvidas e conversar</label>
-    <label class="option">
-<input type="radio" name="enquete2"> Compartilhar minha opinião</label>
-    <label class="option">
-<input type="radio" name="enquete2"> Prefiro não responder</label>
+
+
+
+
+
+
+
+
 
     <hr>
 
-    <h3>3. Deseja deixar alguma sugestão para esse encontro?</h3>
+<h3>3. Deseja deixar alguma sugestão, comentário ou contribuição sobre sua experiência com o ConectaPais?</h3>
 
     <textarea rows="5" placeholder="Escreva aqui sua sugestão...">
 </textarea>
@@ -751,18 +740,22 @@ required
 <section id="agradecimento" class="screen hidden">
 <div class="card" style="text-align:center">
 <div class="banner">
-<h2>💖 Muito obrigada pela sua participação! 💖 </p>
-<p>💖 De todo o coração 💖</h2>
-</div>
-<p style="font-size:18px">Chegamos ao fim desta jornada tão especial e quero que saiba: a sua participação foi fundamental para que esta pesquisa acontecesse.
+<h2>💖 Muito obrigada pela sua participação!</h2></div>
+<p>Ao longo dessas dez semanas, conversamos sobre as brincadeiras, a adaptação, os desafios e as descobertas que fazem parte da vida das crianças no CMEI.</p>
+<p>A cada família e a cada profissional que reservou um tempo para ler, perguntar e compartilhar sua experiência, deixo meu agradecimento. Suas respostas vão me ajudar a compreender o que nos aproximou e o que ainda podemos melhorar.</p>
+<p>Que o diálogo entre família e escola continue em cada chegada, em cada despedida e em cada nova descoberta das crianças.</p><p>Com carinho,<br><strong>Poliani Cristina Fratoni de Oliveira</strong> 🌻</p>
+<a class="button blue" href="conteudos-anteriores.html">📚 Nossa Biblioteca</a>
 
-Cada acesso, cada resposta, </p>
-<p>cada dúvida enviada e cada momento dedicado ao ConectaPais representa um ato de amor e cuidado com a educação das crianças. Isso é muito valioso!💖</p>
-<p>Esta pesquisa só foi possível graças à confiança e à dedicação de cada família e de cada profissional que se dispôs a fazer parte desta experiência. </p>
-<p> Vocês são a razão de todo este trabalho! 🌈</p>
-<p>
 
-Espero que os conteúdos compartilhados tenham contribuído para aproximar família e escola, e que essa parceria continue sempre — porque juntos, somos mais fortes para oferecer o melhor às nossas crianças. 🌱</p>
+
+
+
+
+
+
+
+
+
 <button onclick="voltarInicio()">Voltar ao início</button>
 </div>
 </section>
@@ -781,7 +774,7 @@ Espero que os conteúdos compartilhados tenham contribuído para aproximar famí
   </p>
 
   <p style="font-size:16px; font-style:italic; margin:0 0 25px;">
-    Orientação: Professor Doutor David da Silva Pereira
+    Orientação: Professor Doutor David Pereira da Silva
   </p>
 
   <div style="font-size:34px; display:flex; justify-content:center; gap:35px; flex-wrap:wrap;">
@@ -1327,7 +1320,7 @@ required
   `;
 }
   function abrirQuestionarioFinal(){
-  montarFinal();
+if(!grupoSelecionado){alert('Para abrir o questionário do seu grupo, entre novamente em Já participei.');mostrar('inicio');return;} montarFinal();
   mostrar('questionarioFinal');
 }
 async function validarQuestionarioInicial(){
@@ -1537,7 +1530,7 @@ fetch(endpointFinal, {
   if(!resposta.ok || retorno.includes("over submission limit") || retorno.includes("submission limit")) {
     throw new Error("Formspree recusou o questionário final: " + resposta.status);
   }
-  mostrar('enquete');
+document.getElementById('codigoEnquete').value=codigo;mostrar('enquete');
 })
 .catch((erro) => {
   console.error(erro);
@@ -1583,8 +1576,8 @@ fetch("https://formspree.io/f/mrevykge", {
   body: JSON.stringify({
     grupo: grupoSelecionado,
     codigo: codigo,
-    interesse_encontro: resposta1,
-    motivacao_encontro: resposta2,
+    interesse_resultados: resposta1,
+    formato_devolutiva: resposta2,
     sugestao: respostaSugestao,
     data: new Date().toLocaleString("pt-BR")
   })
@@ -1603,8 +1596,8 @@ fetch("https://formspree.io/f/mrevykge", {
 });
 }
 </script>
-<script>document.addEventListener('DOMContentLoaded',function(){var voltarPorUrl=new URLSearchParams(window.location.search).get('voltar')==='conteudos';if(voltarPorUrl||sessionStorage.getItem('conectapaisVoltarConteudos')==='1'){sessionStorage.removeItem('conectapaisVoltarConteudos');abrirPrincipal();var alvo=document.getElementById('conteudosCards');if(alvo)alvo.scrollIntoView({behavior:'auto',block:'start'});document.documentElement.classList.remove('retorno-conteudos');if(voltarPorUrl&&history.replaceState){history.replaceState(null,'',window.location.pathname);}}});</script>
-<script src="bloqueio-primeiro-acesso.js?v=inscricoes-encerradas-20261102">
+<script>document.addEventListener('DOMContentLoaded',function(){var voltarPorUrl=new URLSearchParams(window.location.search).get('voltar')==='conteudos';if(voltarPorUrl||sessionStorage.getItem('conectapaisVoltarConteudos')==='1'){sessionStorage.removeItem('conectapaisVoltarConteudos');grupoSelecionado=sessionStorage.getItem('cpGrupoFinal')||'';abrirPrincipal();var alvo=document.getElementById('conteudosCards');if(alvo)alvo.scrollIntoView({behavior:'auto',block:'start'});document.documentElement.classList.remove('retorno-conteudos');if(voltarPorUrl&&history.replaceState){history.replaceState(null,'',window.location.pathname);}}});</script>
+<script src="bloqueio-primeiro-acesso.js?v=final-1412">
 </script>
 
 <script>window.addEventListener('DOMContentLoaded',function(){if(new URLSearchParams(location.search).get('voltar')==='previa'&&sessionStorage.getItem('conectapaisPreviaAutorizada')==='1'){document.getElementById('formularioCodigoPrevia').classList.add('hidden');document.getElementById('areaConteudosPrevia').classList.remove('hidden');mostrar('previaPedagogica');if(history.replaceState)history.replaceState(null,'',location.pathname);}});</script>
