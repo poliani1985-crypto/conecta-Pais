@@ -747,19 +747,27 @@ required
 <p>Como professora e pesquisadora, levo comigo as perguntas e as experiências que vocês compartilharam.</p>
 <p>Que a nossa conversa continue na chegada ao CMEI, na hora de ir embora e a cada nova descoberta das crianças!</p>
 <p style="margin-bottom:0;color:#902250">Com carinho,<br><strong>Poliani Cristina Fratoni de Oliveira</strong> 🌻</p></div></div>
+<div style="display:flex;flex-direction:column;max-width:340px;margin:auto;gap:12px">
 <a class="button blue" href="conteudos-anteriores.html">📚 Nossa Biblioteca</a>
-
-
-
-
-
-
-
-
-
-
-
-<button onclick="voltarInicio()">Voltar ao início</button>
+<button type="button" onclick="voltarInicio()">Voltar ao início</button>
+<button type="button" id="finalizarSair" style="background:#087557;color:white;min-height:48px" onclick="finalizarESair()">Finalizar e sair</button>
+</div>
+<script>
+function finalizarESair(){
+  try {
+    for(const chave of ['cpGrupoFinal','conectapaisPreviaAutorizada','conectapaisVoltarConteudos']){
+      sessionStorage.removeItem(chave);
+    }
+  } catch(e) {}
+  grupoSelecionado='';
+  document.querySelectorAll('input:not([type=button]),textarea,select').forEach(campo=>{
+    if(campo.type==='radio'||campo.type==='checkbox') campo.checked=false;
+    else campo.value='';
+  });
+  setTimeout(()=>window.location.replace('saida.html'),250);
+  window.close();
+}
+</script>
 </div>
 </section>
 </main>
